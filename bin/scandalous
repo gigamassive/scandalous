@@ -1,0 +1,7 @@
+#!/bin/sh
+# Copyright (C) 2026 The Scandalous contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Launch Scandalous. --replay [FILE.raw] runs without the scanner.
+here=$(dirname "$(dirname "$(readlink -f "$0")")")
+export DISPLAY="${DISPLAY:-:0}"
+exec "$here/.venv/bin/python" "$here/app/scandalous.py" "$@"

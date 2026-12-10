@@ -1,0 +1,6 @@
+#!/bin/sh
+# Copyright (C) 2026 The Scandalous contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Scandalous tools as an MCP server over stdio, for Claude Code or Claude Desktop. --workdir DIR (default ~/hx_agent).
+here=$(dirname "$(dirname "$(readlink -f "$0")")")
+PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec "$here/.venv/bin/python" -m scandalous.agent.mcp_server "$@"

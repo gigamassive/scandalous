@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.raw
+hx_*.png
+*.pkl
+*.npy
+*.bin
+.venv-check/
+.pytest_cache/
+*.egg-info/
+build/
+plugins/drivers/einscan_hx/build/

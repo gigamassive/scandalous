@@ -1,0 +1,5 @@
+# Copyright (C) 2026 The Scandalous contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# EinScan HX (Shining3D 3267:5752): let plugdev members use the HID control interface and the UVC camera.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3267", ATTRS{idProduct}=="5752", GROUP="plugdev", MODE="0660"
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="3267", ATTRS{idProduct}=="5752", GROUP="plugdev", MODE="0660"

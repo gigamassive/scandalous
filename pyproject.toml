@@ -1,0 +1,52 @@
+[project]
+name = "scandalous"
+version = "0.1.0"
+description = "3D scanning on Linux: scan, replay, and turn a point cloud into a CAD model. Scanners, stages, modellers and exporters are plugins."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "GPL-3.0-or-later"
+authors = [{ name = "the scandalous contributors" }]
+keywords = ["3d-scanning", "point-cloud", "cad", "lidar", "structured-light", "linux"]
+classifiers = [
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Multimedia :: Graphics :: 3D Model",
+]
+dependencies = [
+    "anthropic==2.12.0",
+    "cadquery==2.8.0",
+    "mcp==2.3.0",
+    "numpy==2.5.5",
+    "opencv-python-headless==5.0.0.93",
+    "pillow==13.0.0",
+    "PyOpenGL==3.1.10",
+    "pyqtgraph==0.14.0",
+    "PySide6==6.12.0",
+    "scipy==1.18.1",
+]
+
+[project.urls]
+Repository = "https://github.com/gigamassive/scandalous"
+Issues = "https://github.com/gigamassive/scandalous/issues"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.14.14"]
+# The GPU, when there is one: `uv sync --group gpu`. Not installed by default; without it everything runs on the CPU.
+gpu = ["cupy-cuda12x[ctk]==14.2.0"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 130
+
+[tool.ruff.lint]
+# Real defects only: pyflakes (undefined names, unused imports) and syntax errors. The code's compact style stays.
+select = ["F", "E9"]

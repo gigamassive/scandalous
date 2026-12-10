@@ -1,0 +1,12 @@
+# Captured heartbeat replies (HID opcode F8), first 9 bytes, 2026-11-17.
+# Format: <button_label>  <space-separated hex bytes>
+# Byte 6 (0-indexed) is the button bitmask decoded by the HX driver's buttons.decode.
+
+none         07 21 00 00 00 00 00 0d 0a
+down         07 21 00 00 00 00 01 0d 0a
+right        07 21 00 00 00 00 02 0d 0a
+up           07 21 00 00 00 00 04 0d 0a
+left         07 21 00 00 00 00 08 0d 0a
+func         07 21 00 00 00 00 10 0d 0a
+func_double  07 21 00 00 00 00 20 0d 0a
+func_long    07 21 00 00 00 00 40 0d 0a
